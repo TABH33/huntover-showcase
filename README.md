@@ -1,5 +1,7 @@
 # HuntØver
 
+[![CI](https://github.com/TABH33/huntover-showcase/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/TABH33/huntover-showcase/actions/workflows/ci.yml)
+
 **Your AI agent that ends the job hunt.** A personal, local-first assistant that finds and scores
 jobs, researches companies, drafts tailored documents, applies where it is allowed, and tracks
 replies from your email.
