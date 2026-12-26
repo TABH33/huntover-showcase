@@ -1,0 +1,50 @@
+services:
+  api:
+    build: ./backend
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+    ports:
+      - "8000:8000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-sqlite:////data/huntover.db}
+      DOCUMENTS_DIR: /data/tmp/documents
+      CV_DIR: /data/cv
+      CLAUDE_CONFIG_DIR: /data/claude-home
+      GOOGLE_OAUTH_CLIENT_FILE: /data/secrets/google_oauth_client.json
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://ollama:11434}
+    cpu_shares: 2048
+    volumes:
+      - ./backend/app:/srv/app
+      - ./data:/data
+
+  # Local model server. Skip it (docker compose up api) and set OLLAMA_BASE_URL to use a host Ollama.
+  # First run: docker compose exec ollama ollama pull qwen3:4b && ollama pull qwen3:1.7b
+  ollama:
+    image: ollama/ollama:latest
+    # The model would otherwise take every core and slow the dashboard while it scores in the background.
+    cpus: ${OLLAMA_CPUS:-6}
+    environment:
+      OLLAMA_MAX_LOADED_MODELS: 1
+      OLLAMA_NUM_PARALLEL: 1
+    ports:
+      - "11434:11434"
+    volumes:
+      - ./data/ollama:/root/.ollama
+
+  # Dashboard: http://localhost:5173 (proxies /api to the api container).
+  web:
+    build: ./frontend
+    ports:
+      - "5173:5173"
+    environment:
+      API_URL: http://api:8000
+    volumes:
+      - ./frontend/src:/app/src
+    depends_on:
+      - api
+
+  # browser:
+  #   image: mcr.microsoft.com/playwright:v1.48.0-jammy
+  #   profiles: ["assist"]

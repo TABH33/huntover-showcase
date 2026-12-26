@@ -1,0 +1,25 @@
+Jordan Fictional
+jordan.fictional@example.com | +61 400 000 000 | Melbourne, Australia
+
+SUMMARY
+Fictional gameplay programmer with three years of experience building small
+indie games. This CV is invented test data and describes no real person.
+
+SKILLS
+C++, C#, Unity, Python, Git, Unit testing
+
+EXPERIENCE
+Gameplay Programmer, Example Studio (2023 - present)
+- Built an inventory system used across three prototype games.
+- Reduced load times by 30 percent through asset streaming.
+
+PROJECTS
+Tiny Racer - a fictional two-player racing prototype written in C#.
+
+EDUCATION
+Bachelor of Software Engineering, Example University (2019 - 2022)
+
+TARGET ROLES
+Gameplay Programmer, Tools Programmer
+TARGET LOCATIONS
+Melbourne, Remote

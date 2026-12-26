@@ -1,0 +1,66 @@
+{
+  "manifest_version": 3,
+  "name": "HuntØver assisted apply",
+  "version": "0.1.0",
+  "description": "Fills job application forms from HuntØver. You review and click Submit yourself.",
+  "permissions": [],
+  "host_permissions": [
+    "http://localhost:8000/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://jobs.lever.co/*",
+        "https://jobs.eu.lever.co/*",
+        "https://boards.greenhouse.io/*",
+        "https://job-boards.greenhouse.io/*",
+        "https://boards.eu.greenhouse.io/*",
+        "https://jobs.ashbyhq.com/*",
+        "https://jobs.smartrecruiters.com/*",
+        "https://careers.smartrecruiters.com/*",
+        "https://apply.workable.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "src/*.js",
+        "icons/*.png"
+      ],
+      "matches": [
+        "https://jobs.lever.co/*",
+        "https://jobs.eu.lever.co/*",
+        "https://boards.greenhouse.io/*",
+        "https://job-boards.greenhouse.io/*",
+        "https://boards.eu.greenhouse.io/*",
+        "https://jobs.ashbyhq.com/*",
+        "https://jobs.smartrecruiters.com/*",
+        "https://careers.smartrecruiters.com/*",
+        "https://apply.workable.com/*"
+      ]
+    }
+  ],
+  "icons": {
+    "16": "icons/huntover.png",
+    "32": "icons/huntover.png",
+    "48": "icons/huntover.png",
+    "128": "icons/huntover.png"
+  },
+  "action": {
+    "default_icon": {
+      "16": "icons/huntover.png",
+      "32": "icons/huntover.png",
+      "48": "icons/huntover.png",
+      "128": "icons/huntover.png"
+    },
+    "default_title": "HuntØver assisted apply"
+  }
+}

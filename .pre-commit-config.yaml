@@ -1,0 +1,20 @@
+repos:
+  - repo: local
+    hooks:
+      - id: gitleaks
+        name: gitleaks (scan staged changes for secrets)
+        entry: gitleaks git --pre-commit --staged --redact --verbose
+        language: system
+        pass_filenames: false
+      - id: ruff
+        name: ruff check
+        entry: ruff check
+        language: system
+        types: [python]
+        exclude: ^backend/app/migrations/versions/
+      - id: ruff-format
+        name: ruff format check
+        entry: ruff format --check
+        language: system
+        types: [python]
+        exclude: ^backend/app/migrations/versions/
